@@ -4,6 +4,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from plimsoll import __version__
+
 
 def run(*args, cwd):
     env = {"PYTHONPATH": str(Path(cwd) / "src")}
@@ -26,6 +28,12 @@ def project(tmp_path: Path) -> Path:
     for item in Path("src/plimsoll").glob("*.py"):
         (pkg / item.name).write_text(item.read_text(encoding="utf-8"), encoding="utf-8")
     return root
+
+
+def test_version_without_subcommand(tmp_path):
+    result = run("--version", cwd=project(tmp_path))
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == f"plimsoll {__version__}"
 
 
 def test_check_prints_a_report(tmp_path):

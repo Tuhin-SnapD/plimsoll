@@ -8,6 +8,7 @@ from collections.abc import Sequence
 
 import numpy as np
 
+from . import __version__
 from .datasets import DATASETS, load
 from .diagnostics import check_gradients, diagnose
 from .nn import mlp
@@ -80,6 +81,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="plimsoll", description="Read the numerical health of a training run."
     )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="subcommand", required=True)
 
     check = sub.add_parser("check", help="train a small model and diagnose the run")
