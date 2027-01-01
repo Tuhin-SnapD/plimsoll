@@ -562,7 +562,7 @@ class PlimsollRequestHandler(BaseHTTPRequestHandler):
             "img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'",
         )
 
-    def _send_json(self, status: int, body: dict[str, Any]) -> None:
+    def _send_json(self, status: int, body: dict[str, Any], *, head: bool = False) -> None:
         raw = json.dumps(body, allow_nan=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -570,7 +570,8 @@ class PlimsollRequestHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self._send_security_headers()
         self.end_headers()
-        self.wfile.write(raw)
+        if not head:
+            self.wfile.write(raw)
 
     def _read_json(self) -> dict[str, Any]:
         length_header = self.headers.get("Content-Length")
@@ -593,21 +594,21 @@ class PlimsollRequestHandler(BaseHTTPRequestHandler):
             raise ValueError("JSON body must be an object")
         return parsed
 
-    def do_GET(self) -> None:  # noqa: N802
+    def _serve_get(self, *, head: bool = False) -> None:
         path = urlparse(self.path).path
         if path == "/api/health":
-            self._send_json(HTTPStatus.OK, {"status": "ok", "version": __version__})
+            self._send_json(HTTPStatus.OK, {"status": "ok", "version": __version__}, head=head)
             return
         if path == "/api/meta":
-            self._send_json(HTTPStatus.OK, handle_meta())
+            self._send_json(HTTPStatus.OK, handle_meta(), head=head)
             return
         filename = STATIC_FILES.get(path)
         if filename is None:
-            self._send_json(HTTPStatus.NOT_FOUND, {"error": f"not found: {path}"})
+            self._send_json(HTTPStatus.NOT_FOUND, {"error": f"not found: {path}"}, head=head)
             return
         target = (STATIC_DIR / filename).resolve()
         if target.parent != STATIC_DIR.resolve() or not target.is_file():
-            self._send_json(HTTPStatus.NOT_FOUND, {"error": "static asset missing"})
+            self._send_json(HTTPStatus.NOT_FOUND, {"error": "static asset missing"}, head=head)
             return
         data = target.read_bytes()
         content_type, _ = mimetypes.guess_type(target.name)
@@ -623,7 +624,14 @@ class PlimsollRequestHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-cache")
         self._send_security_headers()
         self.end_headers()
-        self.wfile.write(data)
+        if not head:
+            self.wfile.write(data)
+
+    def do_GET(self) -> None:  # noqa: N802
+        self._serve_get()
+
+    def do_HEAD(self) -> None:  # noqa: N802
+        self._serve_get(head=True)
 
     def do_POST(self) -> None:  # noqa: N802
         path = urlparse(self.path).path

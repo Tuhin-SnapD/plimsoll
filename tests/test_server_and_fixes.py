@@ -292,3 +292,24 @@ def test_server_blocks_path_traversal_and_unknown_routes(live_server):
     assert status == 404
     status, _, _ = _request(f"{live_server}/api/does-not-exist", method="POST", body={})
     assert status == 404
+
+
+def test_head_requests_match_get_headers_without_a_body(live_server):
+    for path in ("/", "/api/meta", "/api/health", "/styles.css"):
+        status, body, headers = _request(f"{live_server}{path}")
+        head_status, head_body, head_headers = _request(f"{live_server}{path}", method="HEAD")
+        assert status == head_status == 200
+        assert body
+        assert head_body == ""
+        assert head_headers.get("Content-Type") == headers.get("Content-Type")
+        assert head_headers.get("Content-Length") == headers.get("Content-Length")
+        assert head_headers.get("X-Content-Type-Options") == "nosniff"
+
+    status, body, headers = _request(f"{live_server}/api/missing")
+    head_status, head_body, head_headers = _request(f"{live_server}/api/missing", method="HEAD")
+    assert status == head_status == 404
+    assert head_body == ""
+    assert head_headers.get("Content-Length") == headers.get("Content-Length")
+    status, head_body, _ = _request(f"{live_server}/static-missing.js", method="HEAD")
+    assert status == 404
+    assert head_body == ""
