@@ -3,13 +3,13 @@
 **A load line for training loops.** `plimsoll` monitors the numbers a training run produces — the loss curve, per-layer gradient norms, and zero-gradient share — and returns an actionable verdict (`SAFE`, `CAUTION`, or `OVERLOAD`) before you spend another hour of compute.
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-163042.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-0b8a62.svg)](LICENSE)
-[![Runtime: NumPy only](https://img.shields.io/badge/runtime-NumPy%20only-1f6fb2.svg)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0b8a62.svg)](https://github.com/Tuhin-SnapD/plimsoll/blob/main/LICENSE)
+[![Runtime: NumPy only](https://img.shields.io/badge/runtime-NumPy%20only-1f6fb2.svg)](https://github.com/Tuhin-SnapD/plimsoll/blob/main/pyproject.toml)
 [![CI](https://github.com/Tuhin-SnapD/plimsoll/actions/workflows/ci.yml/badge.svg)](https://github.com/Tuhin-SnapD/plimsoll/actions/workflows/ci.yml)
 
 Named after the load line painted on a ship's hull: one mark you can read at a glance that says how much load the structure is carrying, and when it is too much.
 
-![plimsoll interactive web UI showing the Hull Load Line gauge, presets, configuration controls, KPIs, and loss curve](docs/assets/ui-overview.png)
+![plimsoll interactive web UI showing the Hull Load Line gauge, presets, configuration controls, KPIs, and loss curve](https://raw.githubusercontent.com/Tuhin-SnapD/plimsoll/main/docs/assets/ui-overview.png)
 
 ---
 
@@ -294,4 +294,4 @@ CI runs `ruff check .` and `pytest` across Python 3.10, 3.11, 3.12, and 3.13 (se
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/Tuhin-SnapD/plimsoll/blob/main/LICENSE).
