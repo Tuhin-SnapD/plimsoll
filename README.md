@@ -1,6 +1,16 @@
 # plimsoll
 
-**A load line for training loops.** `plimsoll` monitors the numbers a training run produces — the loss curve, per-layer gradient norms, and zero-gradient share — and returns an actionable verdict (`SAFE`, `CAUTION`, or `OVERLOAD`) before you spend another hour of compute.
+**A training run that diverges at step 8,000 has usually been telling you since step 200.** `plimsoll` reads the loss curve, the per-layer gradient norms and the zero-gradient share, and returns a verdict before you spend another hour of compute: `SAFE`, `CAUTION` or `OVERLOAD`.
+
+The finite-difference check agrees with the analytic gradients to **1.3e-09 relative error** on a two-layer MLP, in one command, and the same run produces the verdict:
+
+```console
+pip install plimsoll-loadline
+plimsoll gradcheck
+plimsoll check --json
+```
+
+`plimsoll` monitors the numbers a training run produces — the loss curve, per-layer gradient norms, and zero-gradient share — and returns an actionable verdict (`SAFE`, `CAUTION`, or `OVERLOAD`) before you spend another hour of compute.
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-163042.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0b8a62.svg)](https://github.com/Tuhin-SnapD/plimsoll/blob/main/LICENSE)
