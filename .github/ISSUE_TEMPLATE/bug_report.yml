@@ -1,0 +1,33 @@
+name: Bug report
+description: A check gives the wrong verdict, or the CLI or the UI misbehaves
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The verdict or output you expected, and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Smallest reproduction
+      description: The command, or the few lines of Python, plus the numbers that produced it.
+      render: python
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: plimsoll version
+      description: Output of `plimsoll --version`.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Python, NumPy and OS
+      description: For example 3.11.4, NumPy 1.26.4, Ubuntu 24.04.
+    validations:
+      required: true
