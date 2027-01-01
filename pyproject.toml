@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "plimsoll-loadline"
-version = "1.0.1"
+version = "1.0.2"
 description = "A load line for training loops: gradient checks, NaN, vanishing and exploding-gradient detection, and a machine-readable numerical health report."
 readme = "README.md"
 requires-python = ">=3.10"
