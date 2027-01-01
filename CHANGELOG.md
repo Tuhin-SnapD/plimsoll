@@ -4,6 +4,14 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2027-01-01
+
+### Changed
+
+- The README that ships on PyPI now opens with the problem and the measured gradient-check
+  agreement (1.3e-09 relative error), and gives `pip install plimsoll-loadline` as the install
+  line instead of the development install from a clone. No code changed.
+
 ## [1.0.0] - 2027-01-01
 
 ### Added
