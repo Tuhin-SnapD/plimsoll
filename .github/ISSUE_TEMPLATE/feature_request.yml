@@ -1,0 +1,16 @@
+name: Feature request
+description: A check, a dataset or an output plimsoll should have
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to diagnose that plimsoll cannot see today?
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: What it could look like
+      description: A check name, a report field, a CLI flag. Rough is fine.
