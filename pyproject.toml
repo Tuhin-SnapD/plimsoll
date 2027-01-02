@@ -42,7 +42,7 @@ plimsoll = "plimsoll.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-plimsoll = ["static/*"]
+plimsoll = ["static/*", "py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
