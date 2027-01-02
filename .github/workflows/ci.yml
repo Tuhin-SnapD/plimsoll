@@ -29,3 +29,10 @@ jobs:
         run: ruff check .
       - name: Test
         run: pytest
+      - name: Check typing from an installed wheel
+        if: matrix.python-version == '3.12'
+        run: |
+          python -m pip install mypy
+          python -m pip install --force-reinstall --no-deps .
+          cd "$RUNNER_TEMP"
+          python -m mypy --disallow-any-expr -c 'from plimsoll import as_tensor; value = as_tensor(1)'
